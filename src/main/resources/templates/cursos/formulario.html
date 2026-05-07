@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Nuevo Curso</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white w-[500px] p-8 rounded-2xl shadow-xl">
+
+    <h2 class="text-3xl font-bold text-center text-blue-600 mb-8">
+        Nuevo Curso
+    </h2>
+
+    <form th:action="@{/cursos/guardar}"
+          th:object="${curso}"
+          method="post"
+          class="space-y-5">
+
+        <input type="hidden" th:field="*{id}">
+
+        <!-- NOMBRE -->
+
+        <div>
+
+            <label class="block font-semibold mb-2 text-gray-700">
+                Nombre
+            </label>
+
+            <input type="text"
+                   th:field="*{nombre}"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            <span class="text-red-500 text-sm"
+                  th:if="${#fields.hasErrors('nombre')}"
+                  th:errors="*{nombre}">
+            </span>
+
+        </div>
+
+        <!-- CREDITOS -->
+
+        <div>
+
+            <label class="block font-semibold mb-2 text-gray-700">
+                Créditos
+            </label>
+
+            <input type="number"
+                   th:field="*{creditos}"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            <span class="text-red-500 text-sm"
+                  th:if="${#fields.hasErrors('creditos')}"
+                  th:errors="*{creditos}">
+            </span>
+
+        </div>
+
+        <!-- BOTONES -->
+
+        <div class="flex gap-3 pt-3">
+
+            <button type="submit"
+                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition">
+
+                Guardar
+
+            </button>
+
+            <a th:href="@{/cursos/lista}"
+               class="flex-1 text-center bg-gray-300 hover:bg-gray-400 text-black font-bold py-3 rounded-lg transition">
+
+                Volver
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html></html>

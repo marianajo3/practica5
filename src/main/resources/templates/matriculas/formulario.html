@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Nueva Matrícula</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white w-[550px] p-8 rounded-2xl shadow-xl">
+
+    <h2 class="text-3xl font-bold text-center text-blue-600 mb-8">
+        Nueva Matrícula
+    </h2>
+
+    <form th:action="@{/matriculas/guardar}"
+          th:object="${matricula}"
+          method="post"
+          class="space-y-5">
+
+        <input type="hidden" th:field="*{id}">
+
+        <!-- ESTUDIANTE -->
+
+        <div>
+
+            <label class="block font-semibold mb-2 text-gray-700">
+                Estudiante
+            </label>
+
+            <select th:field="*{estudiante}"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <option value="">
+                    Seleccione un estudiante
+                </option>
+
+                <option th:each="e : ${estudiantes}"
+                        th:value="${e.id}"
+                        th:text="${e.nombre}">
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- CURSO -->
+
+        <div>
+
+            <label class="block font-semibold mb-2 text-gray-700">
+                Curso
+            </label>
+
+            <select th:field="*{curso}"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <option value="">
+                    Seleccione un curso
+                </option>
+
+                <option th:each="c : ${cursos}"
+                        th:value="${c.id}"
+                        th:text="${c.nombre}">
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- FECHA -->
+
+        <div>
+
+            <label class="block font-semibold mb-2 text-gray-700">
+                Fecha Matrícula
+            </label>
+
+            <input type="date"
+                   th:field="*{fecha_matricula}"
+                   class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            <span class="text-red-500 text-sm"
+                  th:if="${#fields.hasErrors('fecha_matricula')}"
+                  th:errors="*{fecha_matricula}">
+            </span>
+
+        </div>
+
+        <!-- ESTADO -->
+
+        <div>
+
+            <label class="block font-semibold mb-2 text-gray-700">
+                Estado
+            </label>
+
+            <select th:field="*{estado}"
+                    class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <option value="ACTIVO">
+                    ACTIVO
+                </option>
+
+                <option value="RETIRADO">
+                    RETIRADO
+                </option>
+
+                <option value="FINALIZADO">
+                    FINALIZADO
+                </option>
+
+            </select>
+
+            <span class="text-red-500 text-sm"
+                  th:if="${#fields.hasErrors('estado')}"
+                  th:errors="*{estado}">
+            </span>
+
+        </div>
+
+        <!-- BOTONES -->
+
+        <div class="flex gap-3 pt-3">
+
+            <button type="submit"
+                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition">
+
+                Guardar
+
+            </button>
+
+            <a th:href="@{/matriculas/lista}"
+               class="flex-1 text-center bg-gray-300 hover:bg-gray-400 text-black font-bold py-3 rounded-lg transition">
+
+                Volver
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
