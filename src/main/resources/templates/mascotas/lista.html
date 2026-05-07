@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista Mascotas</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<h2>Lista Mascotas</h2>
+
+<a th:href="@{/mascotas/nuevo}">
+    Nueva Mascota
+</a>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Nombre Mascota</th>
+        <th>Usuario</th>
+    </tr>
+
+    <tr th:each="m : ${mascotas}">
+
+        <td th:text="${m.id}"></td>
+
+        <td th:text="${m.nombre}"></td>
+
+        <td th:text="${m.usuario.nombre}"></td>
+
+
+    </tr>
+
+</table>
+
+</body>
+</html>

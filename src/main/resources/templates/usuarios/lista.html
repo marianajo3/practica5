@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista Usuarios</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+
+<h2>Lista de Usuarios</h2>
+
+<a th:href="@{/usuarios/nuevo}">Nuevo Usuario</a>
+<div th:if="${mensaje}"
+     th:text="${mensaje}">
+</div>
+
+<form th:action="@{/usuarios/lista}" method="get">
+
+    <input type="text"
+           name="buscar"
+           th:value="${buscar}"
+           placeholder="Buscar">
+
+    <select name="sort">
+
+        <option value="nombre"
+                th:selected="${sort == 'nombre'}">
+            Nombre
+        </option>
+
+        <option value="correo"
+                th:selected="${sort == 'correo'}">
+            Correo
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Buscar
+    </button>
+
+</form>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Mascotas</th>
+        <th>Acciones</th>
+
+    </tr>
+
+    <tr th:each="u : ${usuarios}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.nombre}"></td>
+        <td th:text="${u.correo}"></td>
+        <td th:text="${u.cantidadMascotas}"></td>
+        <td>
+            <a th:href="@{/usuarios/editar/{id}(id=${u.id})}">
+                Editar
+            </a>
+            <a th:href="@{/usuarios/eliminar/{id}(id=${u.id})}">
+                Eliminar
+            </a>
+        </td>
+    </tr>
+
+</table>
+
+<div>
+    <a th:if="${page > 0}"
+       th:href="@{/usuarios/lista(page=${page - 1}, buscar=${buscar})}">
+        Anterior
+    </a>
+
+    <span th:text="${page + 1}"></span>
+    /
+    <span th:text="${totalPages}"></span>
+
+    <a th:if="${page + 1 < totalPages}"
+       th:href="@{/usuarios/lista(page=${page + 1}, buscar=${buscar})}">
+        Siguiente
+    </a>
+</div>
+
+</body>
+</html>

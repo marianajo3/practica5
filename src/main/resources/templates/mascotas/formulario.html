@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nueva Mascota</title>
+</head>
+<body>
+
+<h2>Nueva Mascota</h2>
+
+<form th:action="@{/mascotas/guardar}"
+      th:object="${mascota}"
+      method="post">
+
+    <div>
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}">
+    </div>
+
+    <div>
+        <label>Usuario:</label>
+
+        <select th:field="*{usuario}">
+
+            <option th:each="u : ${usuarios}"
+                    th:value="${u.id}"
+                    th:text="${u.nombre}">
+            </option>
+
+        </select>
+
+    </div>
+
+    <button type="submit">
+        Guardar
+    </button>
+
+</form>
+
+</body>
+</html>

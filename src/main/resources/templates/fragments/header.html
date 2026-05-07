@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:fragment="navbar">
+
+    <h1>Mi Sistema</h1>
+
+    <a th:href="@{/usuarios/lista}">
+        Usuarios
+    </a>
+
+    |
+
+    <a th:href="@{/mascotas/lista}">
+        Mascotas
+    </a>
+
+    <hr>
+
+</div>
+
+</body>
+</html>
